@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BattleDeck Arena</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Browser-First Multiplayer Card Battles</p>
+        <h1>BattleDeck Arena</h1>
+        <p class="hero-copy">
+          Queue into your region, draw WWE-inspired superstar cards, and outplay
+          your opponent one stat at a time.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel setup-panel">
+          <h2>Join Matchmaking</h2>
+          <form id="session-form" class="stack">
+            <label>
+              Display name
+              <input id="player-name" name="name" maxlength="24" placeholder="Player name" required />
+            </label>
+
+            <label>
+              Region
+              <select id="region-select" name="region">
+                <option value="NA">North America</option>
+                <option value="EU">Europe</option>
+                <option value="APAC">APAC</option>
+                <option value="LATAM">LATAM</option>
+              </select>
+            </label>
+
+            <button type="submit" class="primary-button">Create Session</button>
+          </form>
+
+          <div class="queue-actions">
+            <button id="join-queue" class="primary-button" disabled>Join Queue</button>
+            <button id="leave-queue" class="secondary-button" disabled>Leave Queue</button>
+          </div>
+
+          <div class="stack">
+            <h3>Session</h3>
+            <p id="session-status" class="muted">Create a session to begin.</p>
+            <p id="connection-status" class="muted">Socket disconnected.</p>
+          </div>
+        </section>
+
+        <section class="panel game-panel">
+          <div class="game-header">
+            <div>
+              <p class="eyebrow">Live Match</p>
+              <h2 id="match-title">Waiting for match</h2>
+            </div>
+            <div class="pill-row">
+              <span id="round-pill" class="pill">Round -</span>
+              <span id="pot-pill" class="pill">Tie Pot 0</span>
+            </div>
+          </div>
+
+          <div id="players-grid" class="players-grid"></div>
+
+          <div class="panel inset-panel">
+            <div class="turn-banner">
+              <h3 id="turn-label">No active match</h3>
+              <p id="result-label" class="muted">Round results will appear here.</p>
+            </div>
+            <div id="attribute-actions" class="attribute-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel roster-panel">
+          <h2>WWE Starter Module</h2>
+          <p class="muted">
+            The MVP is sport-agnostic under the hood. WWE is just the first
+            content module loaded into the platform.
+          </p>
+          <div id="roster-preview" class="roster-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>
